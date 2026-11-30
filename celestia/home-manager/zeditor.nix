@@ -27,13 +27,18 @@
       qt6.qtdeclarative
     ];
 
+    # custom theme built from the desktop's cottage palette
+    themes.cottage = import ./desktop/zed-cottage-theme.nix;
+
     userSettings = {
       theme = {
-        mode = "dark";
+        mode = "light";
         dark = "Everforest Blurred";
-        light = "Ayu Light";
+        light = "Cottage Light";
       };
-      icon_theme = "Material Icon Theme";
+      # Zed's own icons are drawn in the theme's warm text color; Material's
+      # colorful icons (light-blue Nix snowflakes etc.) broke the cottage look
+      icon_theme = "Zed (Default)";
       ui_font_size = 16;
       buffer_font_size = 15;
 

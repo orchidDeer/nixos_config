@@ -1,9 +1,25 @@
-{ config, ... }:
+{ config, pkgs, lib, ... }:
+let
+  cottage = import ./cottage-palette.nix;
+  pill = "rgba(248, 239, 217, 0.9)"; # sunlit cream, slightly see-through
+  # autumn forest: a leaf color per module
+  tint = {
+    clock = "rgba(233, 200, 128, 0.92)"; # golden amber
+    volume = "rgba(203, 219, 168, 0.92)"; # moss
+    network = "rgba(232, 213, 181, 0.92)"; # latte
+    battery = "rgba(238, 190, 140, 0.92)"; # apricot
+  };
+
+  # icons are drawn light grey (#e3e3e3); recolor them for the cream bar
+  recolor = name: pkgs.writeText name (
+    lib.replaceStrings [ "#E3E3E3" "#e3e3e3" ] [ cottage.olive cottage.olive ] (builtins.readFile ./icons/${name})
+  );
+in
 {
   #add svg
-  home.file.".config/waybar/icons/VolumeOn.svg".source = ./icons/VolumeOn.svg;
-  home.file.".config/waybar/icons/Wifi.svg".source = ./icons/Wifi.svg;
-  home.file.".config/waybar/icons/Battery.svg".source = ./icons/Battery.svg;
+  home.file.".config/waybar/icons/VolumeOn.svg".source = recolor "VolumeOn.svg";
+  home.file.".config/waybar/icons/Wifi.svg".source = recolor "Wifi.svg";
+  home.file.".config/waybar/icons/Battery.svg".source = recolor "Battery.svg";
 
   programs.waybar = {
     enable = true;
@@ -127,8 +143,8 @@
       #window,
       #clock,
       #tray {
-        background: rgba(30, 30, 46, 0.75);
-        color: #cdd6f4;
+        background: ${pill};
+        color: ${cottage.olive};
         padding: 0 12px;
         margin: 3px 2px;
         border-radius: 10px;
@@ -136,7 +152,7 @@
 
       #workspaces button {
         padding: 0 6px;
-        color: #6c7086;
+        color: ${cottage.tan};
         background-color: transparent;
         background-image: url("${config.home.homeDirectory}/.config/waybar/icons/pawGray.svg");
         background-repeat: no-repeat;
@@ -150,14 +166,14 @@
       }
 
       #workspaces button.active {
-        color: #cdd6f4;
+        color: ${cottage.olive};
         background-image: url("${config.home.homeDirectory}/.config/waybar/icons/pawPink.svg");
         background-color: transparent;
         transition: none;
       }
 
       #workspaces button:hover {
-        background: rgba(255, 255, 255, 0.05);
+        background: ${cottage.shade};
         border-radius: 8px;
       }
 
@@ -165,10 +181,12 @@
         font-weight: bold;
         font-size: 13px;
         margin: 3px 2px;
+        background: ${tint.clock};
+        color: ${cottage.deepOlive};
       }
 
       #image.Battery, #battery {
-        background: rgba(30, 30, 46, 0.75);
+        background: ${tint.battery};
         margin: 3px 2px;
        }
 
@@ -180,7 +198,7 @@
        }
 
        #battery.discharging, #battery.charging, #battery.plugged, #battery.full {
-         color: #41DE2A;
+         color: ${cottage.deepOlive};
          margin-left: 0;
          margin-right: 4px;
          border-radius: 0 10px 10px 0;
@@ -188,15 +206,15 @@
        }
 
       #battery.dim.discharging {
-      color: #cdd6f4;
+      color: ${cottage.olive};
       }
 
       #battery.warning.discharging {
-        color: #FFD014;
+        color: ${cottage.goldDark};
       }
 
       #battery.critical.discharging {
-        color: #FF0A0A;
+        color: ${cottage.rustDark};
       }
 
       #tray > .passive {
@@ -204,7 +222,8 @@
       }
 
       #image.VolumeOn, #pulseaudio {
-        background: rgba(30, 30, 46, 0.75);
+        background: ${tint.volume};
+        color: ${cottage.deepOlive};
         margin: 3px 2px;
         }
 
@@ -221,7 +240,8 @@
       }
 
        #image.Wifi, #network {
-        background: rgba(30, 30, 46, 0.75);
+        background: ${tint.network};
+        color: ${cottage.deepOlive};
         margin: 3px 2px;
         }
 

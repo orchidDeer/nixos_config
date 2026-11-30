@@ -63,6 +63,15 @@ in
         };
         decoration = {
           rounding = 10;
+          # backdrop for see-through windows (kitty, Zed): a smooth, slightly
+          # brightened blur keeps text readable on the light cottage theme
+          blur = {
+            enabled = true;
+            size = 8;
+            passes = 3;
+            brightness = 1.15;
+            vibrancy = 0.1;
+          };
         };
         input = {
           touchpad = {

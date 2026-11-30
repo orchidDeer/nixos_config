@@ -4,7 +4,7 @@ import QtQuick.Controls 2.15
 Rectangle {
     id: root
     anchors.fill: parent
-    color: "#f4ecdf"
+    color: "#f8efd9"
 
     property real uiScale: Math.min(width / 1920, height / 1080)
 
@@ -45,7 +45,7 @@ Rectangle {
         Text {
             id: clockText
             anchors.horizontalCenter: parent.horizontalCenter
-            color: "#f4ecdf"
+            color: "#fdf7e9"
             font.family: "Lora, Georgia, serif"
             font.italic: true
             font.pixelSize: 46 * root.uiScale
@@ -54,7 +54,7 @@ Rectangle {
         Text {
             id: dateText
             anchors.horizontalCenter: parent.horizontalCenter
-            color: "#e3d9c4"
+            color: "#efe4c8"
             font.family: "Lora, Georgia, serif"
             font.pixelSize: 20 * root.uiScale
             text: Qt.formatDate(new Date(), "dddd, MMMM d")
@@ -77,8 +77,8 @@ Rectangle {
         radius: 24
         // only the card fill is see-through (#AARRGGBB, 99 = 60%); text, field
         // and border stay solid. Using `opacity` here would fade everything.
-        color: "#99f4ecdf"
-        border.color: "#8a9a6b"
+        color: "#99f8efd9"
+        border.color: "#86a05c"
         border.width: 2
         anchors.centerIn: parent
         scale: root.uiScale
@@ -94,7 +94,7 @@ Rectangle {
                 text: "🪷 welcome back 🪷"
                 font.family: "Lora, Georgia, serif"
                 font.pixelSize: 22
-                color: "#4a5233"
+                color: "#3b3326"
             }
 
             // single user: plain name; several users: a picker
@@ -105,7 +105,7 @@ Rectangle {
                 text: userCombo.currentText
                 font.family: "Lora, Georgia, serif"
                 font.pixelSize: 16
-                color: "#4a5233"
+                color: "#4a5035"
             }
             ComboBox {
                 id: userCombo
@@ -120,7 +120,7 @@ Rectangle {
                 contentItem: Text {
                     text: userCombo.displayText
                     font: userCombo.font
-                    color: "#000000"
+                    color: "#3b3326"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
@@ -128,8 +128,8 @@ Rectangle {
 
                 background: Rectangle {
                     radius: 12
-                    color: "#eee4d3"
-                    border.color: "#c2b49a"
+                    color: "#f1e6cc"
+                    border.color: "#d8c39c"
                 }
             }
 
@@ -152,8 +152,8 @@ Rectangle {
 
                     background: Rectangle {
                         radius: 12
-                        color: "#eee4d3"
-                        border.color: root.failed ? "#b5674d" : "#c2b49a"
+                        color: "#f1e6cc"
+                        border.color: root.failed ? "#9b3a22" : "#d8c39c"
                     }
                     onTextEdited: root.failed = false
                     onAccepted: root.login()
@@ -167,7 +167,7 @@ Rectangle {
                     font.family: "Lora, Georgia, serif"
                     font.italic: true
                     font.pixelSize: 13
-                    color: root.failed ? "#b5674d" : "#8a9a6b"
+                    color: root.failed ? "#9b3a22" : "#456b1f"
                     text: root.busy ? "opening…"
                         : root.failed ? "wrong password, try again"
                         : keyboard.capsLock ? "caps lock is on"
@@ -190,7 +190,7 @@ Rectangle {
                 contentItem: Text {
                     text: sessionCombo.displayText
                     font: sessionCombo.font
-                    color: "#000000"
+                    color: "#3b3326"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
@@ -198,8 +198,8 @@ Rectangle {
 
                 background: Rectangle {
                     radius: 12
-                    color: "#eee4d3"
-                    border.color: "#c2b49a"
+                    color: "#f1e6cc"
+                    border.color: "#d8c39c"
                 }
             }
         }
@@ -209,7 +209,7 @@ Rectangle {
     component PowerLink: Text {
         id: link
         signal activated()
-        color: area.containsMouse ? "#f4ecdf" : "#8a9a6b"
+        color: area.containsMouse ? "#fdf7e9" : "#e9c880"
         font.family: "Lora, Georgia, serif"
         font.pixelSize: 16 * root.uiScale
         font.underline: area.containsMouse

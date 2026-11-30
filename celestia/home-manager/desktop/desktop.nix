@@ -6,6 +6,7 @@
     ./waybar.nix
     ./gtk.nix
     ./qt.nix
+    ./kitty.nix
     ./pwvucontrol.nix
     ./wallpaper.nix
   ];
