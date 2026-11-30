@@ -24,6 +24,7 @@
       rustfmt
       clippy
       claude-code
+      qt6.qtdeclarative
     ];
 
     userSettings = {

@@ -2,7 +2,8 @@
   services.power-profiles-daemon.enable = true;
 
   programs.hyprland.enable = true;
-  programs.hyprland.withUWSM = true;
+  # only the plain "Hyprland" session; the uwsm-managed one didn't work here
+  programs.hyprland.withUWSM = false;
   programs.hyprland.xwayland.enable = true;
 
   programs.dconf.enable = true;

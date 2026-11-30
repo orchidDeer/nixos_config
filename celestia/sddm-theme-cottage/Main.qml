@@ -8,6 +8,18 @@ Rectangle {
 
     property real uiScale: Math.min(width / 1920, height / 1080)
 
+    // login state
+    property bool busy: false    // waiting for sddm after submitting
+    property bool failed: false  // last attempt was rejected
+
+    function login() {
+        if (busy)
+            return
+        busy = true
+        failed = false
+        sddm.login(userCombo.currentText, passwordField.text, sessionCombo.currentIndex)
+    }
+
     // soft sage/cream gradient wash over the wallpaper
     Image {
         id: bg
@@ -40,6 +52,7 @@ Rectangle {
             text: Qt.formatTime(new Date(), "hh:mm")
         }
         Text {
+            id: dateText
             anchors.horizontalCenter: parent.horizontalCenter
             color: "#e3d9c4"
             font.family: "Lora, Georgia, serif"
@@ -49,24 +62,31 @@ Rectangle {
     }
     Timer {
         interval: 1000; running: true; repeat: true
-        onTriggered: clockText.text = Qt.formatTime(new Date(), "hh:mm")
+        onTriggered: {
+            var now = new Date()
+            clockText.text = Qt.formatTime(now, "hh:mm")
+            dateText.text = Qt.formatDate(now, "dddd, MMMM d")
+        }
     }
 
-    // login card
+    // login card; laid out at 1080p size and scaled with the screen like the clock
     Rectangle {
         id: card
         width: 380
-        height: 220
+        height: form.implicitHeight + 50
         radius: 24
-        color: "#f4ecdf"
-        opacity: 0.94
+        // only the card fill is see-through (#AARRGGBB, 99 = 60%); text, field
+        // and border stay solid. Using `opacity` here would fade everything.
+        color: "#99f4ecdf"
         border.color: "#8a9a6b"
         border.width: 2
         anchors.centerIn: parent
+        scale: root.uiScale
 
         Column {
+            id: form
             anchors.centerIn: parent
-            spacing: 18
+            spacing: 14
             width: parent.width - 60
 
             Text {
@@ -77,8 +97,19 @@ Rectangle {
                 color: "#4a5233"
             }
 
+            // single user: plain name; several users: a picker
+            Text {
+                visible: userModel.count <= 1
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: userCombo.currentText
+                font.family: "Lora, Georgia, serif"
+                font.pixelSize: 16
+                color: "#4a5233"
+            }
             ComboBox {
                 id: userCombo
+                visible: userModel.count > 1
                 width: parent.width
                 height: 22
                 font.pixelSize: 15
@@ -89,13 +120,12 @@ Rectangle {
                 contentItem: Text {
                     text: userCombo.displayText
                     font: userCombo.font
-                    color: "#000000" // Hier können Sie die gewünschte Textfarbe definieren
+                    color: "#000000"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                 }
 
-
                 background: Rectangle {
                     radius: 12
                     color: "#eee4d3"
@@ -103,44 +133,68 @@ Rectangle {
                 }
             }
 
-            TextField {
-                id: passwordField
+            Column {
                 width: parent.width
-                height: 22
-                font.pixelSize: 15
-                echoMode: TextInput.Password
-                placeholderText: "password"
-                focus: true
-                font.family: "Lora, Georgia, serif"
-                horizontalAlignment: TextInput.AlignHCenter
-                verticalAlignment: TextInput.AlignVCenter
+                spacing: 4
 
-                background: Rectangle {
-                    radius: 12
-                    color: "#eee4d3"
-                    border.color: "#c2b49a"
+                TextField {
+                    id: passwordField
+                    width: parent.width
+                    height: 22
+                    font.pixelSize: 15
+                    echoMode: TextInput.Password
+                    placeholderText: "password"
+                    focus: true
+                    enabled: !root.busy
+                    font.family: "Lora, Georgia, serif"
+                    horizontalAlignment: TextInput.AlignHCenter
+                    verticalAlignment: TextInput.AlignVCenter
+
+                    background: Rectangle {
+                        radius: 12
+                        color: "#eee4d3"
+                        border.color: root.failed ? "#b5674d" : "#c2b49a"
+                    }
+                    onTextEdited: root.failed = false
+                    onAccepted: root.login()
                 }
-                onAccepted: sddm.login(userCombo.currentText, passwordField.text, sessionCombo.currentIndex)
+
+                // status line; fixed height so the card doesn't jump
+                Text {
+                    width: parent.width
+                    height: 16
+                    horizontalAlignment: Text.AlignHCenter
+                    font.family: "Lora, Georgia, serif"
+                    font.italic: true
+                    font.pixelSize: 13
+                    color: root.failed ? "#b5674d" : "#8a9a6b"
+                    text: root.busy ? "opening…"
+                        : root.failed ? "wrong password, try again"
+                        : keyboard.capsLock ? "caps lock is on"
+                        : ""
+                }
             }
 
+            // only shown if there's more than one session to pick from
             ComboBox {
                 id: sessionCombo
+                visible: sessionCombo.count > 1
                 width: parent.width
                 height: 22
                 font.pixelSize: 15
                 model: sessionModel
                 textRole: "name"
                 currentIndex: sessionModel.lastIndex
+                enabled: !root.busy
 
                 contentItem: Text {
                     text: sessionCombo.displayText
                     font: sessionCombo.font
-                    color: "#000000" // Hier können Sie die gewünschte Textfarbe definieren
+                    color: "#000000"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                 }
-
 
                 background: Rectangle {
                     radius: 12
@@ -148,53 +202,40 @@ Rectangle {
                     border.color: "#c2b49a"
                 }
             }
-
-            Button {
-                width: parent.width
-                text: "log in"
-                font.family: "Lora, Georgia, serif"
-                background: Rectangle {
-                    radius: 12
-                    color: "#8a9a6b"
-                }
-                contentItem: Text {
-                    text: parent.text
-                    color: "#f4ecdf"
-                    horizontalAlignment: Text.AlignHCenter
-                    font: parent.font
-                }
-                onClicked: sddm.login(userCombo.currentText, passwordField.text, sessionCombo.currentIndex)
-            }
         }
     }
 
-    // power buttons, bottom right, minimal
+    // power links, bottom right, minimal
+    component PowerLink: Text {
+        id: link
+        signal activated()
+        color: area.containsMouse ? "#f4ecdf" : "#8a9a6b"
+        font.family: "Lora, Georgia, serif"
+        font.pixelSize: 16 * root.uiScale
+        font.underline: area.containsMouse
+        MouseArea {
+            id: area
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: link.activated()
+        }
+    }
     Row {
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         anchors.margins: 30
         spacing: 20
-        Text {
-            text: "shutdown"
-            color: "#8a9a6b"
-            font.family: "Lora, Georgia, serif"
-            font.pixelSize: 16 * root.uiScale
-            MouseArea { anchors.fill: parent; onClicked: sddm.powerOff() }
-        }
-        Text {
-            text: "restart"
-            color: "#8a9a6b"
-            font.family: "Lora, Georgia, serif"
-            font.pixelSize: 16 * root.uiScale
-            MouseArea { anchors.fill: parent; onClicked: sddm.reboot() }
-        }
+        PowerLink { text: "shutdown"; onActivated: sddm.powerOff() }
+        PowerLink { text: "restart"; onActivated: sddm.reboot() }
     }
 
     Connections {
         target: sddm
         function onLoginFailed() {
+            root.busy = false
+            root.failed = true
             passwordField.text = ""
-            passwordField.placeholderText = "wrong password, try again"
             passwordField.forceActiveFocus()
         }
     }
