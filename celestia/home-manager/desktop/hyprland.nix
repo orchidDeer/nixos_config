@@ -108,6 +108,8 @@ in
         (bind "SUPER+A" (exec "pwvucontrol"))
         (bind "SUPER+B" (exec "blueman-manager"))
         (bind "SUPER+Q" "hl.dsp.window.close()")
+        (bind "SUPER+F" ''hl.dsp.window.fullscreen({ action = "toggle" })'')
+        (bind "SUPER+V" ''hl.dsp.window.float({ action = "toggle" })'')
         (bind "SUPER+right" (focusWs "r+1"))
         (bind "SUPER+left" (focusWs "r-1"))
         (bind "SUPER+SHIFT+right" (moveWs "r+1"))
@@ -125,6 +127,12 @@ in
       ];
     };
     extraConfig = ''
+      hl.window_rule({
+        name           = "suppress-maximize-events",
+        match          = { class = ".*" },
+        suppress_event = "maximize",
+      })
+
       hl.on("hyprland.start", function()
         hl.exec_cmd('hyprctl hyprpaper wallpaper ",${wallpaper}"')
       end)
