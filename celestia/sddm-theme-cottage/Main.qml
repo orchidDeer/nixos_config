@@ -110,6 +110,7 @@ Rectangle {
                 font.pixelSize: 15
                 echoMode: TextInput.Password
                 placeholderText: "password"
+                focus: true
                 font.family: "Lora, Georgia, serif"
                 horizontalAlignment: TextInput.AlignHCenter
                 verticalAlignment: TextInput.AlignVCenter
@@ -194,6 +195,10 @@ Rectangle {
         function onLoginFailed() {
             passwordField.text = ""
             passwordField.placeholderText = "wrong password, try again"
+            passwordField.forceActiveFocus()
         }
     }
+
+    // start with the cursor in the password field, no click needed
+    Component.onCompleted: passwordField.forceActiveFocus()
 }

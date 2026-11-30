@@ -46,9 +46,24 @@ let
       apply_single
     fi
   '';
+
+  # Log out of either session type SDDM offers:
+  # - "Hyprland (uwsm-managed)": stop the uwsm session so its units shut down
+  # - plain "Hyprland": just exit the compositor
+  # (`uwsm check is-active` is true in both, so check for uwsm's compositor unit.)
+  hyprLogout = pkgs.writeShellScriptBin "hypr-logout" ''
+    if systemctl --user list-units --state=active --no-legend 'wayland-wm@*.service' | grep -q .; then
+      exec uwsm stop
+    else
+      exec hyprctl dispatch 'hl.dsp.exit()'
+    fi
+  '';
 in
 {
-  home.packages = [ monitorToggle ];
+  home.packages = [
+    monitorToggle
+    hyprLogout
+  ];
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -110,6 +125,7 @@ in
         (bind "SUPER+Q" "hl.dsp.window.close()")
         (bind "SUPER+F" ''hl.dsp.window.fullscreen({ action = "toggle" })'')
         (bind "SUPER+V" ''hl.dsp.window.float({ action = "toggle" })'')
+        (bind "SUPER+L" (exec "hypr-logout"))
         (bind "SUPER+right" (focusWs "r+1"))
         (bind "SUPER+left" (focusWs "r-1"))
         (bind "SUPER+SHIFT+right" (moveWs "r+1"))
