@@ -9,6 +9,7 @@
     ./kitty.nix
     ./pwvucontrol.nix
     ./wallpaper.nix
+    ./krita.nix
   ];
 
 

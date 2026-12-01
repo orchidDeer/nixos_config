@@ -77,6 +77,11 @@ in
           touchpad = {
             disable_while_typing = false;
           };
+          # XP-Pen Artist Pro 16 (Gen2) is a pen display — pin the pen to its
+          # own screen instead of spanning all monitors
+          tablet = {
+            output = ugdMonitor;
+          };
         };
       };
 

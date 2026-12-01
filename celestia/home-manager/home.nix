@@ -22,7 +22,6 @@
 
   home.packages = with pkgs; [
     thunderbird
-    krita
     legcord
     prismlauncher
     prusa-slicer
