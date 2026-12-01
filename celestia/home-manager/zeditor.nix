@@ -39,8 +39,16 @@
       # Zed's own icons are drawn in the theme's warm text color; Material's
       # colorful icons (light-blue Nix snowflakes etc.) broke the cottage look
       icon_theme = "Zed (Default)";
-      ui_font_size = 16;
-      buffer_font_size = 15;
+      ui_font_family = "Nunito";
+      ui_font_size = 17;
+      buffer_font_family = "VictorMono Nerd Font";
+      buffer_font_size = 16;
+      buffer_font_weight = 500; # Medium: Victor Mono's Regular is thin
+      terminal = {
+        font_family = "VictorMono Nerd Font";
+        font_size = 15;
+        font_weight = 500;
+      };
 
       agent_servers = {
         "Claude Code" = {

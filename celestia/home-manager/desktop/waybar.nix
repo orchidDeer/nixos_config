@@ -126,7 +126,8 @@ in
       * {
         border: none;
         border-radius: 0;
-        font-family: "JetBrainsMono Nerd Font", sans-serif;
+        font-family: "VictorMono Nerd Font", "Nunito", sans-serif;
+        font-weight: 600;
         font-size: 13px;
         min-height: 0;
         margin-left: 0;

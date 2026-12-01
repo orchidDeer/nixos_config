@@ -41,6 +41,12 @@ in
       color14 = cottage.ansi.brightCyan;
       color15 = cottage.ansi.brightWhite;
 
+      font_family = "VictorMono Nerd Font Medium";
+      bold_font = "VictorMono Nerd Font Bold";
+      italic_font = "VictorMono Nerd Font Medium Italic";
+      bold_italic_font = "VictorMono Nerd Font Bold Italic";
+      font_size = 13;
+
       window_padding_width = 8;
 
       # see-through; Hyprland blurs the wallpaper behind (see hyprland.nix)

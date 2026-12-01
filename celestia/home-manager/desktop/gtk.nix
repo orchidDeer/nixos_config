@@ -2,6 +2,11 @@
 let
   cottage = import ./cottage-palette.nix;
 
+  # Papirus with pale-brown folders, plus "Cottage" on top: my app icons
+  # recolored into the forest palette (see cottage-icons.nix)
+  papirus = pkgs.papirus-icon-theme.override { color = "palebrown"; };
+  cottageIcons = pkgs.callPackage ./cottage-icons.nix { inherit papirus; };
+
   defineColors = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: value: "@define-color ${name} ${value};") cottage.adwColors
   );
@@ -34,6 +39,12 @@ in
   home.packages = with pkgs; [
     gtk3
     gtk4
+
+    # cottage fonts: Nunito (interface), Victor Mono Nerd Font (code, symbols)
+    nunito
+    nerd-fonts.victor-mono
+
+    papirus # base icon theme that Cottage inherits from
   ];
 
   dconf = {
@@ -42,8 +53,11 @@ in
     settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-light";
-        icon-theme = "Papirus-Light";
+        icon-theme = "Cottage";
         cursor-theme = "Bibata-Modern-Classic";
+        font-name = "Nunito 12";
+        document-font-name = "Nunito 12";
+        monospace-font-name = "VictorMono Nerd Font Medium 13";
         gtk-theme = "adw-gtk3";
       };
     };
@@ -68,13 +82,14 @@ in
     };
 
     iconTheme = {
-      package = pkgs.papirus-icon-theme.override { color = "palebrown"; };
-      name = "Papirus-Light";
+      package = cottageIcons;
+      name = "Cottage";
     };
 
     font = {
-      name = "Sans";
-      size = 11;
+      package = pkgs.nunito;
+      name = "Nunito";
+      size = 12;
     };
 
     # Cottage palette (see cottage-palette.nix). Only colors are overridden;

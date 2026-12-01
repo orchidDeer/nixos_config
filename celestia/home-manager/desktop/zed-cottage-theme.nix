@@ -111,11 +111,13 @@ in
         "text.disabled" = disabled;
         "text.accent" = c.sageDark;
         "link_text.hover" = c.sageDark;
-        icon = c.bark;
-        "icon.muted" = c.olive;
+        # icons pop in forest colors: file-tree icons (muted) moss green,
+        # other interface icons bark brown, active ones leaf green
+        icon = c.brown;
+        "icon.muted" = c.sageDark;
         "icon.disabled" = disabled;
         "icon.placeholder" = placeholder;
-        "icon.accent" = c.sageDark;
+        "icon.accent" = c.forest;
 
         # editor details
         "editor.foreground" = c.bark;
