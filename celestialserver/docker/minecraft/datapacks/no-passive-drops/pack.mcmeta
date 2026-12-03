@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Passive mobs drop no loot or XP",
+    "min_format": 121,
+    "max_format": 999
+  }
+}

@@ -1,0 +1,64 @@
+# Fabric Minecraft server, https://docker-minecraft-server.readthedocs.io
+#
+# Console:  docker exec -it minecraft rcon-cli
+# Logs:     docker logs -f minecraft
+# Data:     /srv/minecraft (world, config, mods)
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft
+    ports:
+      - 25565:25565
+    environment:
+      # Setting this means you accept the Minecraft EULA:
+      # https://www.minecraft.net/en-us/eula
+      EULA: "TRUE"
+
+      TYPE: FABRIC
+      # Bump this to update Minecraft; mods are re-resolved for the new version.
+      VERSION: "26.3"
+
+      UID: 1000
+      GID: 100
+      TZ: Europe/Berlin
+
+      MEMORY: 8G
+      USE_AIKAR_FLAGS: "true"
+
+      # Mods/datapacks by Modrinth slug. Removing a line removes the mod.
+      MODRINTH_PROJECTS: |
+        fabric-api
+        lithium
+        c2me-fabric:alpha
+        scalablelux:alpha
+        ferrite-core
+        krypton
+        vegancraft
+      MODRINTH_DOWNLOAD_DEPENDENCIES: required
+
+      MOTD: Vegan deer discord mc server :3
+      DIFFICULTY: normal
+      MODE: survival
+      MAX_PLAYERS: 10
+      VIEW_DISTANCE: 10
+      SIMULATION_DISTANCE: 8
+      SYNC_CHUNK_WRITES: "false"
+      NETWORK_COMPRESSION_THRESHOLD: 256
+
+      # Allow list: only listed players can join.
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      # Uncomment and add usernames, one per line:
+      WHITELIST: |
+        OrchidDeer
+        Lua_Meow
+      # Server operators (admins):
+      OPS: |
+        OrchidDeer
+    volumes:
+      - /srv/minecraft:/data
+    tty: true
+    stdin_open: true
+    # Give the server time to save the world on shutdown
+    stop_grace_period: 1m
+    restart: unless-stopped

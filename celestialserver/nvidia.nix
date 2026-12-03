@@ -38,7 +38,8 @@
     nvidiaSettings = true;
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # `latest` (610+): steam-headless v2 only supports NVIDIA GBM/NVENC fully on 610+.
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
 
     nvidiaPersistenced = true;
 

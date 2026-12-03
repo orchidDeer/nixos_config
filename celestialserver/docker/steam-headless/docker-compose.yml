@@ -2,7 +2,10 @@
 
 services:
   steam-headless:
-    image: josh5/steam-headless:latest
+    # Pinned to v1: `latest` is the reworked v2 (Fedora/systemd/KWin), which on
+    # this NixOS host only renders in software (NVIDIA EGL fails to initialise)
+    # and has no NVENC. v2 data from the attempt is kept in /srv/steam-headless.
+    image: josh5/steam-headless:debian-1.0.3
     restart: unless-stopped
     shm_size: ${SHM_SIZE}
     ipc: host # Could also be set to 'shareable'
