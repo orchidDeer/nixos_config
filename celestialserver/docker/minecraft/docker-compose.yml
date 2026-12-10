@@ -52,6 +52,7 @@ services:
       WHITELIST: |
         OrchidDeer
         Lua_Meow
+        Rana5403
       # Server operators (admins):
       OPS: |
         OrchidDeer
